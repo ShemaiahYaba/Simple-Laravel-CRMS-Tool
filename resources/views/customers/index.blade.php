@@ -103,7 +103,7 @@
             </div>
 
             <div class="mt-3">
-                {{ $customers->links() }}
+                {{ $customers->links('pagination::bootstrap-5') }}
             </div>
         @else
             <p class="text-muted">No customers found. <a href="{{ route('customers.create') }}">Add your first customer</a></p>

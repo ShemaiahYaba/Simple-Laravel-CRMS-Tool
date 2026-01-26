@@ -6,6 +6,44 @@
     <title>@yield('title', 'DO2-CRMS')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        /* Pagination icon fixes */
+        .pagination .page-link {
+            transition: all 0.2s ease-in-out;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .pagination .page-link:hover {
+            transform: translateY(-1px);
+        }
+
+        .pagination .page-link i {
+            transition: transform 0.2s ease-in-out;
+            font-size: 0.875rem;
+        }
+
+        .pagination .page-link:hover i {
+            transform: scale(1.1);
+        }
+
+        /* Fix pagination button alignment */
+        .pagination {
+            justify-content: center;
+            margin: 0;
+        }
+
+        .pagination .page-item {
+            margin: 0 0.125rem;
+        }
+
+        /* Ensure proper spacing for forward/back buttons */
+        .pagination .page-item:first-child .page-link,
+        .pagination .page-item:last-child .page-link {
+            padding: 0.5rem 0.75rem;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
