@@ -71,13 +71,47 @@
                                     <strong>{{ $address->label }}</strong><br>
                                 @endif
                                 {{ $address->address }}
-                                <form action="{{ route('customers.addresses.destroy', [$customer, $address]) }}" method="POST" class="d-inline float-end" onsubmit="return confirm('Delete this address?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-trash"></i>
+                                <div class="btn-group btn-group-sm float-end" role="group">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editAddressModal-{{ $address->id }}">
+                                        <i class="bi bi-pencil"></i>
                                     </button>
-                                </form>
+                                    <form action="{{ route('customers.addresses.destroy', [$customer, $address]) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this address?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="editAddressModal-{{ $address->id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form action="{{ route('customers.addresses.update', [$customer, $address]) }}" method="POST">
+                                            @csrf
+                                            @method('PUT')
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Edit Address</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label for="address-{{ $address->id }}" class="form-label">Address <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="address-{{ $address->id }}" name="address" rows="3" required>{{ old('address', $address->address) }}</textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="label-{{ $address->id }}" class="form-label">Label (Optional)</label>
+                                                    <input type="text" class="form-control" id="label-{{ $address->id }}" name="label" value="{{ old('label', $address->label) }}" placeholder="e.g., Headquarters, Branch Office">
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
                             </div>
                         @endforeach
                     </div>

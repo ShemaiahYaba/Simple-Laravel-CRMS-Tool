@@ -29,11 +29,11 @@ class Customer extends Model
 
     public function addresses(): HasMany
     {
-        return $this->hasMany(Address::class);
+        return $this->hasMany(Address::class)->latest();
     }
 
     public function painPoints(): HasMany
     {
-        return $this->hasMany(PainPoint::class);
+        return $this->hasMany(PainPoint::class)->latest('interaction_date');
     }
 }

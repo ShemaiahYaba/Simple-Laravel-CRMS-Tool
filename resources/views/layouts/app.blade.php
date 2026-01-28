@@ -71,9 +71,15 @@
                         </ul>
                     </li>
                 </ul>
-                <a href="{{ route('customers.create') }}" class="btn btn-sm btn-primary">
+                <a href="{{ route('customers.create') }}" class="btn btn-sm btn-primary me-2">
                     <i class="bi bi-plus-lg me-1"></i>New Customer
                 </a>
+                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-light">
+                        <i class="bi bi-box-arrow-right me-1"></i>Logout
+                    </button>
+                </form>
             </div>
         </div>
     </nav>

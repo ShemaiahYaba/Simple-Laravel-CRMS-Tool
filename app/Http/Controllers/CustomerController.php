@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAddressRequest;
 use App\Http\Requests\StoreCustomerRequest;
 use App\Http\Requests\StorePainPointRequest;
+use App\Http\Requests\UpdateAddressRequest;
 use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Address;
 use App\Models\Customer;
@@ -34,9 +35,13 @@ class CustomerController extends Controller
             $query->where('type', $request->input('type'));
         }
 
-        $sortBy = $request->input('sort', 'created_at');
-        $sortDirection = $request->input('direction', 'desc');
-        $query->orderBy($sortBy, $sortDirection);
+        $sortBy = $request->input('sort');
+
+        if ($sortBy === 'name') {
+            $query->orderBy('name');
+        } else {
+            $query->latest();
+        }
 
         $customers = $query->paginate(15)->withQueryString();
 
@@ -120,6 +125,19 @@ class CustomerController extends Controller
         return redirect()
             ->route('customers.show', $customer)
             ->with('success', 'Address deleted successfully');
+    }
+
+    public function updateAddress(UpdateAddressRequest $request, Customer $customer, Address $address)
+    {
+        if ($address->customer_id !== $customer->id) {
+            abort(403);
+        }
+
+        $address->update($request->validated());
+
+        return redirect()
+            ->route('customers.show', $customer)
+            ->with('success', 'Address updated successfully');
     }
 
     public function storePainPoint(StorePainPointRequest $request, Customer $customer)
